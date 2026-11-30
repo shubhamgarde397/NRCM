@@ -1,0 +1,97 @@
+
+<div class="authorization-form">
+
+  <div class="form-header">
+
+    <div class="header-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+    </div>
+
+    <h2>Dealer Authorization</h2>
+
+    <p>Authorize dealers to access vehicle tracking details.</p>
+
+  </div>
+
+  <div class="form-group">
+
+    <label for="dealerName">Dealer Name</label>
+
+    <input
+      id="dealerName"
+      type="text"
+      [(ngModel)]="dealerName"
+      placeholder="Enter dealer name">
+
+  </div>
+
+  <div class="form-group">
+
+    <label for="placeName">Place Name</label>
+
+    <input
+      id="placeName"
+      type="text"
+      [(ngModel)]="placeName"
+      placeholder="Enter place name">
+
+  </div>
+
+  <div class="form-group">
+
+    <label for="contact">Contact Number</label>
+
+    <div class="phone-input">
+
+      <span class="country-code">🇮🇳 +91</span>
+
+      <input
+        id="contact"
+        type="tel"
+        inputmode="numeric"
+        [(ngModel)]="contact"
+        maxlength="10"
+        placeholder="Enter mobile number">
+
+    </div>
+
+    <small>Enter a valid 10-digit WhatsApp number.</small>
+
+  </div>
+
+  <button
+    class="authorize-btn"
+    (click)="sendAuthorization()"
+    [disabled]="sending || !dealerName?.trim() ||
+                !placeName?.trim() || contact?.length !== 10">
+
+    <span class="spinner" *ngIf="sending"></span>
+
+    <svg *ngIf="!sending" width="18" height="18"
+      viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2">
+      <path d="m22 2-7 20-4-9-9-4Z"/>
+      <path d="M22 2 11 13"/>
+    </svg>
+
+    {{ sending ? 'Authorizing...' : 'Send Authorization' }}
+
+  </button>
+
+  <div class="status-message" *ngIf="statusMessage">
+    {{ statusMessage }}
+  </div>
+
+  <div class="security-note">
+    🔒 Place-specific dealer authorization
+  </div>
+
+  <div class="form-footer">
+    NITIN ROADWAYS & CARGO MOVERS
+  </div>
+
+</div>

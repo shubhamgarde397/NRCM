@@ -22,7 +22,6 @@ import { MainPageComponent } from './pages/main-page/main-page.component';
 import { ExcelService } from './common/services/sharedServices/excel.service';
 import { HashLocationStrategy, Location, LocationStrategy } from '@angular/common';
 import { QRCodeModule } from 'angularx-qrcode';
-
 import {
   MatButtonModule,
   MatInputModule,
@@ -57,6 +56,10 @@ import { QRLoginComponent } from './pages/QRLogin/qrlogin/qrlogin.component';
 import { QRGeneratorComponent } from './pages/QRGenerator/qrgenerator/qrgenerator.component';
 import { RegisterQRComponent } from './pages/registerQR/register-qr/register-qr.component';
 import { CRVComponent } from './pages/CRV/crv/crv.component';
+import { PrivacypolicyComponent } from './pages/CI/PrivacyPolicy/privacypolicy/privacypolicy.component';
+import { DataDeleteComponent } from './pages/CI/DataDelete/data-delete/data-delete.component';
+import { TermsConditionsComponent } from './pages/CI/TAC/terms-conditions/terms-conditions.component';
+import { DealerAuthComponent } from './pages/CI/Auth/dealer-auth/dealer-auth.component';
 
 @NgModule({
   declarations: [
@@ -92,7 +95,11 @@ import { CRVComponent } from './pages/CRV/crv/crv.component';
     QRLoginComponent,
     QRGeneratorComponent,
     RegisterQRComponent,
-    CRVComponent
+    CRVComponent,
+    PrivacypolicyComponent,
+    TermsConditionsComponent,
+    DataDeleteComponent,
+    DealerAuthComponent
   ],
   imports: [
     QRCodeModule,

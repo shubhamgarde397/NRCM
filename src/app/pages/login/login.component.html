@@ -1,58 +1,191 @@
-<div *ngIf="isLoginSuccess===true">
+
+<!-- Logged-in Application -->
+
+<div *ngIf="isLoginSuccess === true">
   <router-outlet></router-outlet>
 </div>
 
 
-<div class="container home" *ngIf="isLoginSuccess===false">
-  <div class="row">
-    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" id="header">
-        {{header}}
+<!-- Login Page -->
+
+<div class="nr-login-page"
+     *ngIf="isLoginSuccess === false">
+
+  <!-- Background Decoration -->
+
+  <div class="login-decoration decoration-one"></div>
+  <div class="login-decoration decoration-two"></div>
+
+  <div class="nr-login-container">
+
+    <!-- Company Branding -->
+
+    <div class="login-brand">
+
+      <h1>
+        NITIN <span>ROADWAYS</span>
+      </h1>
+
+      <p>AND CARGO MOVERS</p>
+
     </div>
-  </div>
-  <div class="row ">
-    <div class="col-xs-12" id="main">
-      <form [formGroup]="myFormGroup" (ngSubmit)="login(myFormGroup,!loginButton)" submitted=true
-        enctype="multipart/form data" action="/" name="myform" id="myform" class="form-horizontal">
 
-        <div class="form-group">
-          <div
-            class="col-xs-4 col-sm-4">
-            <input type="text" class="form-control input" placeholder="Username"
-              formControlName="username" required />
-          </div>
-          <div [hidden]="myFormGroup.controls.username.valid">
-            <font color="red">
-              <span class="glyphicon glyphicon-remove"></span>
-            </font>
-          </div>
+
+    <!-- Login Card -->
+
+    <div class="nr-login-card">
+
+      <div class="login-card-header">
+
+        <div class="login-icon">
+          <i class="material-icons">lock_outline</i>
         </div>
 
-        <div class="form-group">
-          <div class="col-xs-4 col-sm-4">
-            <input type="password" class="form-control input" placeholder="Password"
-              formControlName="password" required />
+        <h2>{{ header || 'Welcome Back' }}</h2>
+
+        <p>Sign in to your management portal</p>
+
+      </div>
+
+
+      <!-- Login Form -->
+
+      <form
+        [formGroup]="myFormGroup"
+        (ngSubmit)="login(myFormGroup, !loginButton)"
+        id="myform"
+        class="nr-login-form">
+
+        <!-- Username -->
+
+        <div class="login-form-group">
+
+          <label for="username">
+            Username
+          </label>
+
+          <div class="login-input-wrapper"
+            [class.input-error]="
+              myFormGroup.controls.username.invalid &&
+              myFormGroup.controls.username.touched
+            ">
+
+            <i class="material-icons">
+              person_outline
+            </i>
+
+            <input
+              id="username"
+              type="text"
+              placeholder="Enter your username"
+              formControlName="username"
+              autocomplete="username"
+              required />
+
           </div>
-          <div [hidden]="myFormGroup.controls.password.valid">
-            <font color="red">
-              <span class="glyphicon glyphicon-remove"></span>
-            </font>
-          </div>
+
+          <small class="login-error"
+            *ngIf="
+              myFormGroup.controls.username.invalid &&
+              myFormGroup.controls.username.touched
+            ">
+
+            Please enter a valid username.
+
+          </small>
+
         </div>
 
 
+        <!-- Password -->
 
-        <div class="form-group">
-          <button type="submit" style="background-color: transparent"
-            class="btn btn-primary col-xs-4 col-sm-4" *ngIf="loginButton">
-            <i class="material-icons">lock_open</i>
-          </button>
-          <button type="submit"  style="background-color: transparent;border-color: darkgrey;"
-            class="btn btn-primary col-xs-4 col-sm-4"
-            *ngIf="!loginButton">
-            <i class="material-icons">lock_open</i>
-          </button>
+        <div class="login-form-group">
+
+          <label for="password">
+            Password
+          </label>
+
+          <div class="login-input-wrapper"
+            [class.input-error]="
+              myFormGroup.controls.password.invalid &&
+              myFormGroup.controls.password.touched
+            ">
+
+            <i class="material-icons">
+              lock_outline
+            </i>
+
+            <input
+              id="password"
+              type="password"
+              placeholder="Enter your password"
+              formControlName="password"
+              autocomplete="current-password"
+              required />
+
+          </div>
+
+          <small class="login-error"
+            *ngIf="
+              myFormGroup.controls.password.invalid &&
+              myFormGroup.controls.password.touched
+            ">
+
+            Please enter a valid password.
+
+          </small>
+
         </div>
+
+
+        <!-- Login Button -->
+
+        <button
+          type="submit"
+          class="nr-login-btn"
+          [class.login-inactive]="!loginButton"
+          [disabled]="myFormGroup.invalid">
+
+          <i class="material-icons">lock_open</i>
+
+          <span>Secure Login</span>
+
+          <i class="material-icons login-arrow">
+            arrow_forward
+          </i>
+
+        </button>
+
       </form>
+
+
+      <!-- Security Footer -->
+
+      <div class="login-security">
+
+        <i class="material-icons">verified_user</i>
+
+        <span>Authorized personnel only</span>
+
+      </div>
+
     </div>
+
+
+    <!-- Company Footer -->
+
+    <div class="login-footer">
+
+      <p>
+        NITIN ROADWAYS AND CARGO MOVERS
+      </p>
+
+      <span>
+        Safe • Fast • Reliable • Punctual
+      </span>
+
+    </div>
+
   </div>
+
 </div>

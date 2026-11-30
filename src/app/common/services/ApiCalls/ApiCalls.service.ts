@@ -10,6 +10,7 @@ import { ObsServiceService } from '../Data/obs-service.service';
 import { HandleDataService } from '../Data/handle-data.service';
 
 
+
 @Injectable()
 export class ApiCallsService {
   public headerPost: HttpHeaders;
@@ -37,4 +38,25 @@ export class ApiCallsService {
     }
   }
 
+handleData_New_python2(formBody = {}) {
+
+  formBody['user'] = this.securityCheck.username;
+  formBody['todayDate'] = this.handlefunction.createDate(new Date());
+  formBody['website'] = 'nrcm';
+  formBody['nrcmid'] = this.securityCheck.nrcmid;
+
+  this.headerPost = new HttpHeaders({
+    'Content-Type': 'application/json',
+    'x-admin-secret': 'leogarde123'
+  });
+
+  this.URL = 'https://hj057kxnn5.execute-api.ap-south-1.amazonaws.com/prod/authorize';
+
+  return this.httpClient.post(
+    this.URL,
+    formBody,
+    { headers: this.headerPost }
+  ).pipe(map((res) => res));
 }
+  }
+

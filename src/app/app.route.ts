@@ -30,7 +30,10 @@ import { QRLoginComponent } from './pages/QRLogin/qrlogin/qrlogin.component';
 import { QRGeneratorComponent } from './pages/QRGenerator/qrgenerator/qrgenerator.component';
 import { RegisterQRComponent } from './pages/registerQR/register-qr/register-qr.component';
 import { CRVComponent } from './pages/CRV/crv/crv.component';
- 
+import { PrivacypolicyComponent } from './pages/CI/PrivacyPolicy/privacypolicy/privacypolicy.component';
+import { DataDeleteComponent } from './pages/CI/DataDelete/data-delete/data-delete.component';
+import { TermsConditionsComponent } from './pages/CI/TAC/terms-conditions/terms-conditions.component';
+import { DealerAuthComponent } from './pages/CI/Auth/dealer-auth/dealer-auth.component';
 export const routes: Routes =
     [
         {
@@ -40,6 +43,22 @@ export const routes: Routes =
         {
             path: 'Register',
             component: RegisterComponent
+        },
+        {
+            path: 'privacy-policy',
+            component: PrivacypolicyComponent
+        },
+        {
+            path: 'data-deletion',
+            component: DataDeleteComponent
+        },
+        {
+            path: 'terms-and-conditions',
+            component: TermsConditionsComponent
+        },
+        {
+            path: 'dealer-authorization',
+            component: DealerAuthComponent
         },
         {
             path: 'Login',
@@ -212,7 +231,5 @@ export const routes: Routes =
                         loadChildren: './pages/DailyPayments/payment.module#PaymentModule'
                     }
                 ]
-        },
-        // { path: '**', redirectTo: '404' },
-        // { path: '404', component: PageNotFoundComponent },
+        }
     ];

@@ -13,4 +13,5 @@ export class getFullApi {
         return this.awsLink + data;
     }
 
+
 }

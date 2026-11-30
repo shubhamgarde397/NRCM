@@ -59,25 +59,25 @@ public ewaybill=0;
    office(){
     if(this.div2==1){
     let login=false;
-    let pwd = prompt('Enter Password');
+    let pwd = prompt('Enter Password').toLowerCase();
     switch (pwd) {
-      case 'S':
+      case 's':
         this.userid=1;
         login=true;
         break;
-      case 'R':
+      case 'r':
         this.userid=3;
         login=true;
         break;
-      case 'P':
+      case 'p':
         this.userid=2;
         login=true;
         break;
-       case 'T':
+       case 't':
         this.userid=5;
         login=true;
         break; 
-        case 'E':
+        case 'e':
         this.userid=14;
         login=true;
         break; 

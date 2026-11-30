@@ -287,6 +287,13 @@
 </div>
 
 <div class="well" *ngIf="tab==6">
+
+  <div class="col-lg-2" align="center">
+        NRCM : <input type="checkbox" class="form-control" id="NRCM" [checked]=true>
+        NR : <input type="checkbox" class="form-control" id="NR" [checked]=true>
+        SNL : <input type="checkbox" class="form-control" id="SNL" [checked]=false>
+      </div>
+      
   <button class="btn btn-danger" (click)="get66()">Get Data</button>
 
   <table class="table table-bordered" style="width:100%" align="center">

@@ -58,8 +58,6 @@ public value='';
     let data= this.selectedTypeOfData;
     let tempObj = {};
 
-    console.log(this.selectedDate);
-    
     if (this.selectedDate === '') {
       this.selectedDate = this.handleF.getDate(this.date.getDate(), (this.date.getMonth() + 1), this.date.getFullYear());
     } else {

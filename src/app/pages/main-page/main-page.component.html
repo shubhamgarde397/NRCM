@@ -1,178 +1,829 @@
-<div *ngIf="loginV" style="background-color: black;color: wheat;">
-  <router-outlet>
-  </router-outlet>
-</div>
-<div *ngIf="!loginV" style="font-family: 'Comfortaa', arial, sans-serif;">
 
- <nav class="navbar navbar-inverse" style="position: fixed;width:100%;z-index:1;"> 
-    <div class="container row" style="width: 100%;">
-      <div class="col-xs-12">
-        <span class="navbar-brand fonthead" routerLink="NRCM_HOME">NITIN ROADWAYS</span>
-        <span class="navbar-brand" href="/assets/images/VisitingCard.png" download="NitinRoadways_VisitingCard"><i class="material-icons">credit_card</i></span>
-        <span class="navbar-brand" routerLink="PM"><i class="material-icons">location_on</i></span>
-        <span class="navbar-brand" (click)="login('nrcm')"><i class="material-icons">lock_open</i></span>
-    </div>
+<!-- Logged-in application -->
+<div *ngIf="loginV" class="logged-in-view">
+  <router-outlet></router-outlet>
+</div>
+
+<!-- Public Website -->
+<div *ngIf="!loginV" class="nrcm-website">
+
+  <!-- Navigation -->
+  <nav class="nr-navbar">
+
+    <div class="nr-nav-container">
+
+      <a class="nr-brand" routerLink="NRCM_HOME">
+        <span class="brand-title">
+          NITIN <span>ROADWAYS</span>
+        </span>
+        <span class="brand-subtitle">
+          AND CARGO MOVERS
+        </span>
+      </a>
+
+      <div class="nav-actions">
+
+        <a class="nav-action"
+          href="/assets/images/VisitingCard.png"
+          download="NitinRoadways_VisitingCard"
+          title="Download Visiting Card">
+
+          <i class="material-icons">credit_card</i>
+          <span>Visiting Card</span>
+
+        </a>
+
+        <a class="nav-action"
+          routerLink="PM"
+          title="Track Shipment">
+
+          <i class="material-icons">location_on</i>
+          <span>Track</span>
+
+        </a>
+
+        <button class="nav-login"
+          (click)="login('nrcm')">
+
+          <i class="material-icons">lock_open</i>
+          <span>Login</span>
+
+        </button>
+
+      </div>
 
     </div>
 
   </nav>
 
-  <div class="well backgroundWhite" style="background-color: black;">
-<br>
-<br>
-<br>
-<!--  -->
 
-<!--  -->
-    <div class="container backgroundWhite">
-      <div class="well backgroundWhite" style="background-color: black;">
-        <marquee><h3 class="fonthead">Daily Service : Tamil Nadu, Pondicherry, Karnataka and Kerala</h3></marquee>
+  <!-- Hero Section -->
+  <section class="nr-hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+      <span class="hero-eyebrow">
+        YOUR TRUSTED TRANSPORTATION PARTNER
+      </span>
+
+      <h1>
+        Delivering Trust.<br>
+        <span>Driving Business.</span>
+      </h1>
+
+      <p>
+        Reliable road transportation connecting
+        businesses across South India.
+        Safe, fast and dependable logistics services.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a class="nr-btn nr-btn-primary" routerLink="PM">
+          <i class="material-icons">location_on</i>
+          Track Your Shipment
+        </a>
+
+        <a class="nr-btn nr-btn-outline"
+          href="#nr-contact">
+          Contact Us
+        </a>
+
       </div>
 
-      
-      <h2 class="fonthead">Our Advantages</h2>
-<div class="row">
-  <div id="myCarousel" class="carousel slide col-sm-6" data-ride="carousel">
-        <ol class="carousel-indicators">
-          <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
-          <li data-target="#myCarousel" data-slide-to="1"></li>
-          <li data-target="#myCarousel" data-slide-to="2"></li>
-        </ol>
-        <div class="carousel-inner">
-          <div class="item active">
-            <img class="imgClass" src="../../../assets/images/travel.jpg" alt="Chicago" style="width:100%;">
-            <h3 class="fontbody">Daily Service to Tamil Nadu, Pondicherry , Karnataka and Kerala</h3>
+      <div class="hero-features">
+
+        <span>
+          <i class="material-icons">verified_user</i>
+          Reliable
+        </span>
+
+        <span>
+          <i class="material-icons">schedule</i>
+          24/7 Available
+        </span>
+
+        <span>
+          <i class="material-icons">local_shipping</i>
+          Daily Services
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Service Locations -->
+  <section class="service-strip">
+
+    <div class="nr-container service-content">
+
+      <div class="service-heading">
+        <i class="material-icons">local_shipping</i>
+        DAILY SERVICE
+      </div>
+
+      <div class="service-locations">
+
+        <span>Tamil Nadu</span>
+        <span>Puducherry</span>
+        <span>Karnataka</span>
+        <span>Kerala</span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Advantages -->
+  <section class="nr-section">
+
+    <div class="nr-container">
+
+      <div class="section-heading">
+
+        <span class="section-label">
+          THE NITIN ROADWAYS ADVANTAGE
+        </span>
+
+        <h2>Why Choose Us?</h2>
+
+        <p>
+          Transportation solutions built around
+          reliability, transparency and trust.
+        </p>
+
+      </div>
+
+      <div class="advantage-grid">
+
+        <div class="advantage-card">
+
+          <div class="advantage-icon">
+            <i class="material-icons">local_shipping</i>
           </div>
 
-          <div class="item">
-            <img class="imgClass" src="../../../assets/images/online.jpg" alt="Chicago" style="width:100%;">
-            <h3 class="fontbody">No delayed Payments!</h3>
-          </div>
+          <h3>Daily Services</h3>
 
-          <div class="item">
-            <img class="imgClass" src="../../../assets/images/tfs.jpg" alt="Chicago" style="width:100%;">
-            <h3 class="fontbody">Avaliable 24 by 7 !</h3>
-          </div>
+          <p>
+            Regular transportation services to Tamil Nadu,
+            Puducherry, Karnataka and Kerala.
+          </p>
+
         </div>
 
-        <a class="left carousel-control" href="#myCarousel" data-slide="prev">
-          <span class="glyphicon glyphicon-chevron-left"></span>
-          <span class="sr-only">Previous</span>
-        </a>
-        <a class="right carousel-control" href="#myCarousel" data-slide="next">
-          <span class="glyphicon glyphicon-chevron-right"></span>
-          <span class="sr-only">Next</span>
-        </a>
+        <div class="advantage-card">
+
+          <div class="advantage-icon">
+            <i class="material-icons">account_balance_wallet</i>
+          </div>
+
+          <h3>Timely Payments</h3>
+
+          <p>
+            Transparent transactions and timely payments
+            for our transport partners.
+          </p>
+
+        </div>
+
+        <div class="advantage-card">
+
+          <div class="advantage-icon">
+            <i class="material-icons">headset_mic</i>
+          </div>
+
+          <h3>24/7 Support</h3>
+
+          <p>
+            Dedicated assistance whenever you need us,
+            throughout your transportation journey.
+          </p>
+
+        </div>
+
+        <div class="advantage-card">
+
+          <div class="advantage-icon">
+            <i class="material-icons">location_searching</i>
+          </div>
+
+          <h3>Shipment Tracking</h3>
+
+          <p>
+            Convenient access to vehicle and shipment
+            information using QR and LR numbers.
+          </p>
+
+        </div>
+
       </div>
 
-        <div id="myCarousel2" class="carousel slide col-sm-6" data-ride="carousel">
-        <ol class="carousel-indicators">
-          <li data-target="#myCarousel2" data-slide-to="0" class="active"></li>
-          <li data-target="#myCarousel2" data-slide-to="1"></li>
-          <li data-target="#myCarousel2" data-slide-to="2"></li>
-          <li data-target="#myCarousel3" data-slide-to="3"></li>
-        </ol>
-        <div class="carousel-inner">
-          <div class="item active">
-            <img class="imgClass" src="../../../assets/images/eicher-19feet.jpg" style="width: 100%;height: 50%;" loading="lazy" alt="Eicher Truck - TruckGuru LLP">
-            <h3 class="fontbody">EICHER 19/20/22 Feet</h3>
+    </div>
+
+  </section>
+
+
+  <!-- Vehicle Network -->
+  <section class="nr-section fleet-section">
+
+    <div class="nr-container">
+
+      <div class="section-heading">
+
+        <span class="section-label">
+          TRANSPORTATION SOLUTIONS
+        </span>
+
+        <h2>Our Vehicle Network</h2>
+
+        <p>
+          A range of commercial vehicles to meet
+          your transportation requirements.
+        </p>
+
+      </div>
+
+      <div class="fleet-grid">
+
+        <div class="fleet-card">
+
+          <div class="fleet-image">
+            <img
+              src="/assets/images/eicher-19feet.jpg"
+              alt="Eicher cargo truck"
+              loading="lazy">
           </div>
 
-          <div class="item">
-            <img class="imgClass" src="../../../assets/images/24ft.jpg" style="width: 100%;height: 50%;" loading="lazy" alt="Eicher Truck - TruckGuru LLP">
-            <h3 class="fontbody">Container 20/22/24 Feet</h3>
-          </div>
-
-          <div class="item">
-            <img class="imgClass" src="../../../assets/images/32ft.jpg" style="width: 100%;height: 50%;" loading="lazy" alt="Truck - TruckGuru LLP">
-            <h3 class="fontbody">Container 32 Feet Single and Multi</h3>
-          </div>
-
-          <div class="item">
-            <img class="imgClass" src="../../../assets/images/taurus-21ton.jpg" style="width: 100%;height: 50%;" loading="lazy" alt="Truck - TruckGuru LLP">
-            <h3 class="fontbody">TATA TAURUS 21 T</h3>
+          <div class="fleet-info">
+            <span class="fleet-category">CARGO TRUCK</span>
+            <h3>Eicher</h3>
+            <p>19 / 20 / 22 Feet</p>
           </div>
 
         </div>
 
-        <a class="left carousel-control" href="#myCarousel2" data-slide="prev">
-          <span class="glyphicon glyphicon-chevron-left"></span>
-          <span class="sr-only">Previous</span>
-        </a>
-        <a class="right carousel-control" href="#myCarousel2" data-slide="next">
-          <span class="glyphicon glyphicon-chevron-right"></span>
-          <span class="sr-only">Next</span>
-        </a>
+        <div class="fleet-card">
+
+          <div class="fleet-image">
+            <img
+              src="/assets/images/24ft.jpg"
+              alt="24 feet container truck"
+              loading="lazy">
+          </div>
+
+          <div class="fleet-info">
+            <span class="fleet-category">CONTAINER</span>
+            <h3>Container Trucks</h3>
+            <p>20 / 22 / 24 Feet</p>
+          </div>
+
+        </div>
+
+        <div class="fleet-card">
+
+          <div class="fleet-image">
+            <img
+              src="/assets/images/32ft.jpg"
+              alt="32 feet container truck"
+              loading="lazy">
+          </div>
+
+          <div class="fleet-info">
+            <span class="fleet-category">HEAVY TRANSPORT</span>
+            <h3>32 Feet Container</h3>
+            <p>Single & Multi Axle</p>
+          </div>
+
+        </div>
+
+        <div class="fleet-card">
+
+          <div class="fleet-image">
+            <img
+              src="/assets/images/taurus-21ton.jpg"
+              alt="Tata Taurus truck"
+              loading="lazy">
+          </div>
+
+          <div class="fleet-info">
+            <span class="fleet-category">HEAVY TRANSPORT</span>
+            <h3>TATA Taurus</h3>
+            <p>21 Ton Capacity</p>
+          </div>
+
+        </div>
+
       </div>
-</div>
-      
+
     </div>
 
-<div class="wid fonthead backgroundWhite">
-  <h1 style="text-align: center;">JOIN US AND LETS GROW TOGETHER.</h1>
-</div>
-<br>
-<br>
+  </section>
 
 
-<div class="container wid" style="color:white;background-color: #262626;">
-    <div class="row">
+  <!-- Tracking Section -->
+  <!-- <section class="tracking-section">
 
-     <div class="col-sm-4">
-      <h3 class="fonthead">  Contact : <br><br>Mr. Nitin</h3>
-      <h4>
-        <a href="tel:+91 9822288257" style="color:white" class="fontbody">+91 9822288257</a><br>
-        <button class="btn btn-success"style="border-radius: 33px;"  (click)="sendMsg('wa','9822288257')"><i class="material-icons"> add_task</i></button>
-        <button class="btn btn-success"style="border-radius: 33px;"  (click)="sendMsg('txt','9822288257')"><i class="material-icons">chat</i></button>
-      </h4>
-      <h4>
-        <a href="tel:+91 9423580221" style="color:white" class="fontbody">+91 9423580221</a><br>
-        <button class="btn btn-success" style="border-radius: 33px;" (click)="sendMsg('wa','9423580221')"><i class="material-icons">add_task</i></button>
-        <button class="btn btn-success" style="border-radius: 33px;" (click)="sendMsg('txt','9423580221')"><i class="material-icons">chat</i></button>
-      </h4>
-     </div>
+    <div class="nr-container tracking-content">
 
-     <div class="col-sm-4">
-      <h3 class="fonthead">  Contact : <br><br>Mr. Shubham</h3>
-      <h4>
-        <a href="tel:+91 8529275757" style="color:white" class="fontbody">+91 8529275757</a><br>
-        <button class="btn btn-success"style="border-radius: 33px;"  (click)="sendMsg('wa','8529275757')"><i class="material-icons"> add_task</i></button>
-        <button class="btn btn-success"style="border-radius: 33px;"  (click)="sendMsg('txt','8529275757')"><i class="material-icons">chat</i></button>
-      </h4>
-      <h4>
-        <a href="tel:+91 8529275757" style="color:white" class="fontbody">+91 8529275757</a><br>
-        <button class="btn btn-success"style="border-radius: 33px;"  (click)="sendMsg('wa','8529275757')"><i class="material-icons"> add_task</i></button>
-        <button class="btn btn-success"style="border-radius: 33px;"  (click)="sendMsg('txt','8529275757')"><i class="material-icons">chat</i></button>
-      </h4>
-     </div>
-     <div class="col-sm-4">
-      <div class="row">
-        <h3 class="fonthead">
-          Registered Office : <br></h3>
-          <h4 class="fontbody">
-            &nbsp;NITIN ROADWAYS AND CARGO MOVERS,<br>
-            &nbsp;Shop No. 253,<br>
-            &nbsp;Opp Katraj Police Station,<br>
-            &nbsp;Pune Satara Road,<br>
-            &nbsp;Katraj,<br>
-            &nbsp;Pune 411046.
-        <br>
-        <br>
-        Email : punenitinroadways@gmail.com
-      </h4>
+      <div class="tracking-icon">
+        <i class="material-icons">my_location</i>
       </div>
-     </div>
-     
-    
+
+      <div class="tracking-text">
+
+        <span>SMART TRANSPORTATION</span>
+
+        <h2>Your Shipment. At Your Fingertips.</h2>
+
+        <p>
+          Access vehicle details, shipment information
+          and driver contact numbers through our
+          digital tracking services.
+        </p>
+
+      </div>
+
+      <a routerLink="PM" class="nr-btn nr-btn-primary">
+        Track Shipment
+        <i class="material-icons">arrow_forward</i>
+      </a>
 
     </div>
-    <div class="row" style="text-align: center">
-      © 2025 NITIN ROADWAYS AND CARGO MOVERS<br>
-      Safe | Fast | Reliable | Punctual | 24*7 Avaliable
+
+  </section> -->
+
+
+<!-- =================================
+     OUR OFFICES
+================================== -->
+
+<section class="nr-section offices-section">
+
+  <div class="nr-container">
+
+    <div class="section-heading">
+
+      <span class="section-label">
+        OUR PRESENCE
+      </span>
+
+      <h2>Our Offices</h2>
+
+      <p>
+        Connecting Maharashtra and South India
+        through our dedicated office network.
+      </p>
+
     </div>
+
+    <div class="offices-grid">
+
+      <!-- PUNE HEAD OFFICE -->
+
+      <div class="office-card">
+
+        <div class="office-card-header">
+
+          <div class="office-icon">
+            <i class="material-icons">business</i>
+          </div>
+
+          <span class="office-type">
+            HEAD OFFICE
+          </span>
+
+          <h3>Pune</h3>
+
+          <p>Maharashtra, India</p>
+
+        </div>
+
+        <div class="office-card-body">
+
+          <div class="office-detail">
+
+            <i class="material-icons">location_on</i>
+
+            <div>
+
+              <h4>Office Address</h4>
+
+              <p>
+                NITIN ROADWAYS AND CARGO MOVERS<br>
+                Shop No. 253,<br>
+                Opp. Katraj Police Station,<br>
+                Pune Satara Road, Katraj,<br>
+                Pune - 411046.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="office-detail">
+
+            <i class="material-icons">person</i>
+
+            <div>
+
+              <h4>Contact Person</h4>
+              <p>Mr. Nitin</p>
+
+            </div>
+
+          </div>
+
+          <div class="office-detail">
+
+            <i class="material-icons">call</i>
+
+            <div>
+
+              <h4>Contact Number</h4>
+
+              <a href="tel:+919822288257">
+                +91 9822288257
+              </a>
+
+              <br>
+
+              <a href="tel:+918529275757">
+                +91 8529275757
+              </a>
+
+            </div>
+
+          </div>
+
+          <div class="office-detail">
+
+            <i class="material-icons">email</i>
+
+            <div>
+
+              <h4>Email Address</h4>
+
+              <a href="mailto:punenitinroadways@gmail.com">
+                punenitinroadways@gmail.com
+              </a>
+
+            </div>
+
+          </div>
+
+          <div class="office-actions">
+
+            <a class="office-direction-btn"
+              href="https://maps.app.goo.gl/vTyjKAVJBoZPm27E8"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              <i class="material-icons">directions</i>
+              Get Directions
+
+            </a>
+
+            <button
+              type="button"
+              class="office-whatsapp-btn"
+              (click)="sendMsg('wa','9822288257')">
+
+              <i class="material-icons">chat</i>
+              WhatsApp
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- PONDICHERRY BRANCH OFFICE -->
+
+      <div class="office-card">
+
+        <div class="office-card-header">
+
+          <div class="office-icon">
+            <i class="material-icons">location_city</i>
+          </div>
+
+          <span class="office-type">
+            BRANCH OFFICE
+          </span>
+
+          <h3>Pondicherry</h3>
+
+          <p>Puducherry, India</p>
+
+        </div>
+
+        <div class="office-card-body">
+
+          <div class="office-detail">
+
+            <i class="material-icons">location_on</i>
+
+            <div>
+
+              <h4>Office Address</h4>
+
+              <p>
+                SHRI NITIN LOGISTICS<br>
+                P No. 25,<br>
+                 Vazhudhavur Rd,<br>
+                Ramanathapuram, Villianur Commune<br>
+                Puducherry 605502.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="office-detail">
+
+            <i class="material-icons">person</i>
+
+            <div>
+
+              <h4>Contact Person</h4>
+
+              <p>Mr. Elumalai</p>
+
+            </div>
+
+          </div>
+
+          <div class="office-detail">
+
+            <i class="material-icons">call</i>
+
+            <div>
+
+              <h4>Contact Number</h4>
+
+              <a href="tel:+919890331145">
+                +91 9890331145
+              </a>
+
+
+            </div>
+
+          </div>
+
+          <div class="office-detail">
+
+            <i class="material-icons">email</i>
+
+            <div>
+
+              <h4>Email Address</h4>
+
+              <a href="mailto:shrinitinlogistics@gmail.com">
+                shrinitinlogistics@gmail.com
+              </a>
+
+            </div>
+
+          </div>
+
+          <div class="office-actions">
+
+            <a class="office-direction-btn"
+              href="https://maps.app.goo.gl/5jeSNE4bvqVB19b1A"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              <i class="material-icons">directions</i>
+              Get Directions
+
+            </a>
+
+            <button
+              type="button"
+              class="office-whatsapp-btn"
+              (click)="sendMsg('wa','9890331145')">
+
+              <i class="material-icons">chat</i>
+              WhatsApp
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
   </div>
 
+</section>
 
-  </div> 
+
+  <!-- Join Us -->
+  <section class="join-section">
+
+    <div class="nr-container">
+
+      <h2>Join Us. Let's Grow Together.</h2>
+
+      <p>
+        Building lasting relationships through
+        reliable transportation.
+      </p>
+
+      <a href="#nr-contact" class="nr-btn nr-btn-dark">
+        Partner With Us
+        <i class="material-icons">arrow_forward</i>
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- Footer -->
+  <footer class="nr-footer" id="nr-contact">
+
+    <div class="nr-container">
+
+      <div class="footer-heading">
+
+        <h2>Get in Touch</h2>
+
+        <p>
+          We are always available to assist you.
+        </p>
+
+      </div>
+
+      <div class="footer-grid">
+
+        <!-- Nitin Contact -->
+        <div class="footer-card">
+
+          <span class="footer-label">CONTACT</span>
+
+          <h3>Mr. Nitin</h3>
+
+          <div class="contact-row">
+
+            <a href="tel:+919822288257">
+              +91 9822288257
+            </a>
+
+            <div class="contact-actions">
+
+              <button class="whatsapp-btn"
+                title="WhatsApp"
+                (click)="sendMsg('wa','9822288257')">
+                <i class="material-icons">chat</i>
+              </button>
+
+              <button class="sms-btn"
+                title="Send SMS"
+                (click)="sendMsg('txt','9822288257')">
+                <i class="material-icons">sms</i>
+              </button>
+
+            </div>
+
+          </div>
+
+          <div class="contact-row">
+
+            <a href="tel:+919423580221">
+              +91 9423580221
+            </a>
+
+            <div class="contact-actions">
+
+              <button class="whatsapp-btn"
+                title="WhatsApp"
+                (click)="sendMsg('wa','9423580221')">
+                <i class="material-icons">chat</i>
+              </button>
+
+              <button class="sms-btn"
+                title="Send SMS"
+                (click)="sendMsg('txt','9423580221')">
+                <i class="material-icons">sms</i>
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Shubham Contact -->
+        <div class="footer-card">
+
+          <span class="footer-label">CONTACT</span>
+
+          <h3>Mr. Shubham</h3>
+
+          <div class="contact-row">
+
+            <a href="tel:+918529275757">
+              +91 8529275757
+            </a>
+
+            <div class="contact-actions">
+
+              <button class="whatsapp-btn"
+                title="WhatsApp"
+                (click)="sendMsg('wa','8529275757')">
+                <i class="material-icons">chat</i>
+              </button>
+
+              <button class="sms-btn"
+                title="Send SMS"
+                (click)="sendMsg('txt','8529275757')">
+                <i class="material-icons">sms</i>
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Registered Office -->
+        <div class="footer-card">
+
+          <span class="footer-label">OUR OFFICE</span>
+
+          <h3>Registered Office</h3>
+
+          <div class="office-address">
+
+            <strong>
+              NITIN ROADWAYS AND CARGO MOVERS
+            </strong>
+
+            <p>
+              Shop No. 253,<br>
+              Opp. Katraj Police Station,<br>
+              Pune Satara Road, Katraj,<br>
+              Pune – 411046.
+            </p>
+
+            <a href="mailto:punenitinroadways@gmail.com">
+              punenitinroadways@gmail.com
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Legal Links -->
+      <div class="footer-bottom">
+
+        <div class="legal-links">
+
+          <a routerLink="/privacy-policy">
+            Privacy Policy
+          </a>
+
+          <a routerLink="/terms-and-conditions">
+            Terms and Conditions
+          </a>
+
+          <a routerLink="/data-deletion">
+            Data Deletion
+          </a>
+
+        </div>
+
+        <p>
+          © 2026 NITIN ROADWAYS AND CARGO MOVERS
+        </p>
+
+        <div class="footer-tagline">
+          Safe • Fast • Reliable • Punctual • 24/7 Available
+        </div>
+
+      </div>
+
+    </div>
+
+  </footer>
+
 </div>
-

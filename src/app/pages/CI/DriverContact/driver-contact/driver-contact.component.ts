@@ -142,6 +142,11 @@ public manyRows=[];
         "method": "pendingAdvtosend", 
         'tablename':''
       };
+      
+    tempObj['partyType'] = [];
+    tempObj['partyType'].push((<HTMLInputElement>document.getElementById('NRCM')).checked?'NRCM':'');
+    tempObj['partyType'].push((<HTMLInputElement>document.getElementById('NR')).checked?'NR':'');
+    tempObj['partyType'].push((<HTMLInputElement>document.getElementById('SNL')).checked?'SNL':'');
       this.apiCallservice.handleData_New_python('commoninformation', 1, tempObj, true)
         .subscribe((res: any) => {
           this.comm=res.Data;

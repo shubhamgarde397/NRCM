@@ -1,28 +1,452 @@
-body, html {
-  height: 100%;
-}
-  
-  .home{
-    background-image: url('../../../assets/images/eicher3.jpg');
+
     /* background-image: url('https://truckdriverdocuments.s3.ap-south-1.amazonaws.com/testing'); */    
-    background-size: cover;
-    
+
+/* =====================================
+   NITIN ROADWAYS LOGIN PAGE
+===================================== */
+
+.nr-login-page {
+  --login-navy: #0f2238;
+  --login-orange: #f28c28;
+  --login-text: #0f2238;
+  --login-muted: #64748b;
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #080f1b 0%,
+    #0f2238 55%,
+    #193650 100%
+  );
+
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.nr-login-page * {
+  box-sizing: border-box;
+}
+
+
+/* =====================================
+   BACKGROUND DECORATION
+===================================== */
+
+.login-decoration {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.decoration-one {
+  width: 500px;
+  height: 500px;
+  top: -200px;
+  right: -180px;
+  border: 65px solid rgba(255,255,255,0.025);
+}
+
+.decoration-two {
+  width: 420px;
+  height: 420px;
+  bottom: -200px;
+  left: -150px;
+  border: 55px solid rgba(242,140,40,0.06);
+}
+
+
+/* =====================================
+   LOGIN CONTAINER
+===================================== */
+
+.nr-login-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  animation: loginEntrance 0.5s ease;
+}
+
+@keyframes loginEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
   }
 
-  #header{
-    margin-top: 30px;
-    margin-bottom: 350px;
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    font-display: initial;
-    font-size: 50px;
-    font-stretch: narrower;
-    font-style: italic;
-    color:gray ;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  .input{
-    background-color: black;
-    color: wheat;
+}
+
+
+/* =====================================
+   COMPANY BRANDING
+===================================== */
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-brand h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+}
+
+.login-brand h1 span {
+  color: var(--login-orange);
+}
+
+.login-brand p {
+  margin: 8px 0 0;
+  color: #a9b8ca;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 4px;
+}
+
+
+/* =====================================
+   LOGIN CARD
+===================================== */
+
+.nr-login-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 36px;
+  overflow: hidden;
+
+  box-shadow:
+    0 25px 70px rgba(0,0,0,0.3),
+    0 5px 15px rgba(0,0,0,0.1);
+}
+
+.nr-login-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--login-orange);
+}
+
+
+/* =====================================
+   CARD HEADER
+===================================== */
+
+.login-card-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 20px;
+  border-radius: 17px;
+  background: var(--login-navy);
+  box-shadow: 0 8px 20px rgba(15,34,56,0.18);
+}
+
+.login-icon .material-icons {
+  color: var(--login-orange);
+  font-size: 32px;
+}
+
+.login-card-header h2 {
+  margin: 0 0 8px;
+  color: var(--login-text);
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+
+.login-card-header p {
+  margin: 0;
+  color: var(--login-muted);
+  font-size: 13px;
+}
+
+
+/* =====================================
+   FORM GROUPS
+===================================== */
+
+.nr-login-form {
+  width: 100%;
+  margin: 0;
+}
+
+.login-form-group {
+  margin-bottom: 22px;
+}
+
+.login-form-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--login-text);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+
+/* =====================================
+   INPUT FIELDS
+===================================== */
+
+.login-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 15px;
+  background: #f8fafc;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.login-input-wrapper > .material-icons {
+  color: #64748b;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.login-input-wrapper input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--login-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.login-input-wrapper input::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+.login-input-wrapper:focus-within {
+  background: #ffffff;
+  border-color: var(--login-orange);
+  box-shadow: 0 0 0 4px rgba(242,140,40,0.12);
+}
+
+.login-input-wrapper:focus-within > .material-icons {
+  color: #c76c13;
+}
+
+
+/* =====================================
+   VALIDATION
+===================================== */
+
+.login-input-wrapper.input-error {
+  border-color: #dc3545;
+  background: #fffafa;
+}
+
+.login-error {
+  display: block;
+  margin-top: 7px;
+  color: #dc3545;
+  font-size: 11px;
+}
+
+
+/* =====================================
+   LOGIN BUTTON
+===================================== */
+
+.nr-login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  width: 100%;
+  height: 52px;
+  margin-top: 28px;
+  padding: 0 18px;
+
+  background: var(--login-navy);
+  color: #ffffff !important;
+  border: 1px solid var(--login-navy);
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+
+  box-shadow: 0 6px 15px rgba(15,34,56,0.15);
+  transition: all 0.25s ease;
+}
+
+.nr-login-btn .material-icons {
+  color: #ffffff !important;
+  font-size: 21px;
+}
+
+.nr-login-btn .login-arrow {
+  position: absolute;
+  right: 17px;
+  font-size: 19px;
+}
+
+.nr-login-btn:hover:not(:disabled) {
+  background: #c76c13;
+  border-color: #c76c13;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(242,140,40,0.25);
+}
+
+.nr-login-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.nr-login-btn:focus-visible {
+  outline: 3px solid var(--login-orange);
+  outline-offset: 3px;
+}
+
+.nr-login-btn.login-inactive {
+  background: #475569;
+  border-color: #475569;
+}
+
+.nr-login-btn:disabled {
+  background: #94a3b8;
+  border-color: #94a3b8;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+
+/* =====================================
+   SECURITY FOOTER
+===================================== */
+
+.login-security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding-top: 23px;
+  margin-top: 25px;
+  border-top: 1px solid #e2e8f0;
+  color: var(--login-muted);
+  font-size: 11px;
+}
+
+.login-security .material-icons {
+  color: #64748b;
+  font-size: 17px;
+}
+
+
+/* =====================================
+   COMPANY FOOTER
+===================================== */
+
+.login-footer {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.login-footer p {
+  margin: 0 0 8px;
+  color: #cbd5e1;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.login-footer span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 480px) {
+
+  .nr-login-page {
+    padding: 30px 18px;
   }
-  button{
-    border-color: black;
+
+  .nr-login-card {
+    padding: 28px 24px;
+    border-radius: 16px;
   }
+
+  .login-brand h1 {
+    font-size: 24px;
+  }
+
+  .login-brand p {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .login-card-header h2 {
+    font-size: 24px;
+  }
+
+  .login-input-wrapper input {
+    font-size: 16px;
+  }
+
+  .login-icon {
+    width: 58px;
+    height: 58px;
+  }
+
+  .login-footer p {
+    font-size: 9px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nr-login-page * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
