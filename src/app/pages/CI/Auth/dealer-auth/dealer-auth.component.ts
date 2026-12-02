@@ -67,7 +67,7 @@ export class DealerAuthComponent implements OnInit {
     let tempObj = {
       dealerName: this.dealerName.trim(),
       placeName: this.placeName.trim(),
-      contact: '91' + this.contact,
+      contact: this.contact,
       method: 'authorize',
       tablename: 'dealer_auth'
     };

@@ -97,11 +97,44 @@ public manyRows=[];
       this.apiCallservice.handleData_New_python('commoninformation', 1, tempObj, true)
         .subscribe((res: any) => {
           this.pmts=res.Data;
-          this.pmts.forEach(r=>{
-            r.contactp=r['contactp1'].filter(rr=>{return rr.place==r['destination']})[0]['contact']
-        })
-        });
-    }
+              this.pmts.forEach(r => {
+
+      let contacts = [];
+
+      let destination = (r.destination || '')
+        .trim().toLowerCase();
+
+      (r.contactp1 || []).forEach(rr => {
+
+        let place = (rr.place || rr.village || '')
+          .trim().toLowerCase();
+
+        if (place === destination && rr.contact) {
+
+          if (Array.isArray(rr.contact)) {
+
+            contacts = contacts.concat(rr.contact);
+
+          } else {
+
+            contacts.push(rr.contact);
+
+          }
+
+        }
+
+      });
+
+      // Convert to strings and remove duplicates
+      r.contactp = Array.from(
+        new Set(contacts.map(c => String(c).trim()))
+      );
+
+    });
+
+  });
+
+}
 
     get3(){
       let tempObj = { "method": "sendOfcLocation", 'tablename':''};
