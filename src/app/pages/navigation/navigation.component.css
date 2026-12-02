@@ -1,18 +1,255 @@
-button{
-    border-radius: 100px;
+/* =========================
+   MAIN NAVIGATION
+========================= */
+
+.nrcm-navbar {
+    background: linear-gradient(
+        110deg, #08090b, #1c2026
+    );
+    border-bottom: 2px solid #c9a66b;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+    font-family: 'Segoe UI', sans-serif;
 }
 
-.time{
-    margin-top:15px;
-    color:white;
-    text-align: right;
+.nrcm-container {
+    display: flex;
+    align-items: center;
+    min-height: 65px;
+    padding: 0 24px;
+    gap: 20px;
 }
 
-.NotificationBell{
-    margin-top: 10px;
+/* =========================
+   BRAND
+========================= */
+
+.nrcm-brand-container {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
 }
 
-.dropdown-menu{
-    background-color: black;
-    color: wheat;
+.nrcm-brand {
+    display: flex;
+    flex-direction: column;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #e8c58b;
+    text-decoration: none;
+    line-height: 1.1;
+    padding-right: 22px;
+    border-right: 1px solid rgba(255,255,255,0.12);
+}
+
+.nrcm-brand:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.brand-subtitle {
+    font-size: 8px;
+    letter-spacing: 2px;
+    font-weight: 500;
+    margin-top: 5px;
+    color: #a8a8a8;
+}
+
+/* =========================
+   NAVIGATION LINKS
+========================= */
+
+.nrcm-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nrcm-dropdown {
+    position: relative;
+}
+
+.nrcm-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 15px;
+    color: #d4d4d4;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.nrcm-nav-link:hover,
+.nrcm-dropdown:hover > .nrcm-nav-link {
+    color: #e8c58b;
+    background: rgba(255,255,255,0.07);
+    text-decoration: none;
+}
+
+/* =========================
+   DROPDOWN ARROW
+========================= */
+
+.nrcm-caret {
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top: -3px;
+    transition: transform 0.2s ease;
+}
+
+.nrcm-dropdown:hover .nrcm-caret {
+    transform: rotate(225deg);
+}
+
+/* =========================
+   DROPDOWN MENU
+========================= */
+
+.nrcm-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    list-style: none;
+    padding: 7px;
+    margin: 0;
+
+    background: #181b20;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-top: 2px solid #c9a66b;
+    border-radius: 10px;
+
+    box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: all 0.2s ease;
+}
+
+.nrcm-dropdown:hover > .nrcm-dropdown-menu,
+.nrcm-dropdown:focus-within > .nrcm-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nrcm-dropdown-menu li a {
+    display: block;
+    padding: 12px 15px;
+    color: #d4d4d4;
+    font-size: 13px;
+    text-decoration: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nrcm-dropdown-menu li a:hover {
+    background: rgba(201,166,107,0.12);
+    color: #e8c58b;
+    padding-left: 20px;
+}
+
+/* =========================
+   ONLINE STATUS
+========================= */
+
+.nrcm-status {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #b0b0b0;
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px rgba(34,197,94,0.6);
+}
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+.mobile-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: #e8c58b;
+    font-size: 22px;
+    padding: 4px 12px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+    .nrcm-container {
+        flex-wrap: wrap;
+        padding: 12px 16px;
+        gap: 12px;
+    }
+
+    .nrcm-brand-container {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .nrcm-brand {
+        border: none;
+    }
+
+    .mobile-toggle {
+        display: block;
+    }
+
+    .nrcm-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nrcm-nav.mobile-open {
+        display: flex;
+    }
+
+    .nrcm-nav-link {
+        justify-content: space-between;
+    }
+
+    .nrcm-dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        background: #111317;
+        margin-left: 10px;
+    }
+
+    .nrcm-status {
+        display: none;
+    }
 }

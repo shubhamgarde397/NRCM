@@ -18,8 +18,10 @@ export class DriverContactComponent implements OnInit {
   public bigI='';
   public bigJ='';
   public tab=1;
+  public loadingDate='';
   public considerArray=[];
   public sstampsign=''
+  public vehicles=[];
   public ssign=''
   public advanceData = [];
   public tempBalls= [];
@@ -56,14 +58,13 @@ export class DriverContactComponent implements OnInit {
   public tols2=[]
   public submitButton=false;
   public tons=[]
-
+public fetchingDispatch=false;
   public submission=[];
   public commonArray;
   public parties=[]
   public parties2=[]
   public villages=[]
   public todayDate=new Date().toLocaleDateString();
-  public loadingDate;
   public pmts=[]
   public comm=[];
   public pmts3=[]
@@ -92,12 +93,12 @@ public manyRows=[];
     }
 
     get2(){
-      let tempObj = { "method": "getpartymsgtosend", 'tablename':''};
+      let tempObj = { "method": "getpartymsgtosend","loadingDate":this.loadingDate, 'tablename':''};
       this.apiCallservice.handleData_New_python('commoninformation', 1, tempObj, true)
         .subscribe((res: any) => {
           this.pmts=res.Data;
           this.pmts.forEach(r=>{
-            r.contactp=r['contactp1'].filter(rr=>{return rr.village==r['destination']})[0]['contact']
+            r.contactp=r['contactp1'].filter(rr=>{return rr.place==r['destination']})[0]['contact']
         })
         });
     }
@@ -730,9 +731,27 @@ punhA(){
         });
     }
 
-    qrCoder(data){
-      window.open(data,'_blank');  
-    }
+    qrCoder(vehicle){
+      // window.open(data,'_blank');  
+let tempObj =
+    {
+  "resource": "/dispatch",
+  "path": "/dispatch",
+  "httpMethod": "POST",
+  "vehicle": vehicle
+}
+
+vehicle.sending = true;
+        this.apiCallservice.handleData_New_python2( tempObj,'dispatch')
+      .subscribe((res:any) => {
+        vehicle.sending = false;
+            vehicle.partyMsg = true;
+
+    });
+
+  }
+
+    
 
     LocationSender(data){
       window.open("https://wa.me/+91"+data.contacttb+"/?text=*Nitin Roadways*%0A%0Ahttps://maps.app.goo.gl/6i4xkLQUbeGXXh3y8?g_st=awb",'_blank');
@@ -1234,6 +1253,93 @@ let temp={}
           alert(res.Status);
         });
   }
+
+getDispatchData() {
+
+  this.fetchingDispatch = true;
+  this.vehicles = [];
+
+  let tempObj = {
+    "resource": "/dispatch",
+    "path": "/dispatch",
+    "httpMethod": "POST",
+    "date": "25-10-2026"
+  };
+
+  this.apiCallservice.handleData_New_python2(tempObj, 'dispatch')
+    .subscribe(
+      (res: any) => {
+
+        console.log('Dispatch Data:', res);
+
+        this.vehicles = Array.isArray(res) ? res : res.Data || [];
+
+        this.vehicles.forEach(vehicle => {
+          vehicle.sending = false;
+          vehicle.partyMsg = vehicle.partyMsg === true;
+          vehicle.dispatchStatus = '';
+        });
+
+        this.fetchingDispatch = false;
+
+      },
+      (err: any) => {
+
+        this.fetchingDispatch = false;
+        console.error('Dispatch Error:', err);
+
+      }
+    );
+}
+
+sendDispatch(vehicle: any): void {
+
+  if (vehicle.sending || vehicle.partyMsg) {
+    return;
+  }
+
+  const confirmed = confirm(
+    'Send WhatsApp notification to ' +
+    vehicle.partyName + ' - ' +
+    vehicle.destination + '?'
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  vehicle.sending = true;
+  vehicle.dispatchStatus = '';
+
+  let tempObj = {
+    "resource": "/dispatch",
+    "path": "/dispatch",
+    "httpMethod": "POST",
+    "vehicle": vehicle
+  };
+
+  this.apiCallservice.handleData_New_python2(tempObj, 'dispatch')
+    .subscribe(
+      (res: any) => {
+
+        console.log('Dispatch Response:', res);
+
+        vehicle.sending = false;
+        vehicle.partyMsg = true;
+        vehicle.dispatchStatus = 'Submitted successfully';
+
+      },
+      (err: any) => {
+
+        vehicle.sending = false;
+        vehicle.dispatchStatus = 'Request failed';
+
+        console.error(err);
+
+      }
+    );
+
+}
 
   
 }

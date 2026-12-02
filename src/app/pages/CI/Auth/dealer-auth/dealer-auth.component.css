@@ -11,7 +11,24 @@
   box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
   font-family: 'Segoe UI', sans-serif;
 }
+.authorize-btn.database-btn {
+    margin-top: 12px;
+    background: #252b36;
+    color: #e4bd78;
+    border: 1px solid #e4bd78;
+}
 
+.authorize-btn.database-btn:hover:not(:disabled) {
+    background: #343d4b;
+}
+
+.authorize-btn.sent-btn {
+    background: #15803d;
+    border: 1px solid #15803d;
+    color: white;
+    opacity: 1;
+    cursor: default;
+}
 /* Header */
 
 .form-header {

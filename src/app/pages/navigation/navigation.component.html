@@ -1,37 +1,61 @@
-<nav class="navbar navbar-inverse" style="margin-bottom: 0px;">
+<nav class="nrcm-navbar">
 
-  <div class="container-fluid" style="background-color: black;">
+  <div class="nrcm-container">
 
-    <div class="navbar-header">
-      <a class="navbar-brand" routerLink="NRCM_HOME">NRCM</a>
+    <div class="nrcm-brand-container">
+
+      <a class="nrcm-brand" routerLink="NRCM_HOME">
+        NRCM
+        <span class="brand-subtitle">
+          NITIN ROADWAYS
+        </span>
+      </a>
+
+      <button class="mobile-toggle"
+              (click)="mobileMenu = !mobileMenu">
+        ☰
+      </button>
+
     </div>
 
-    <ul class="nav navbar-nav" *ngFor="let i of tabs;" style="background-color: black;color: wheat;">
+    <ul class="nrcm-nav"
+        [class.mobile-open]="mobileMenu">
 
-      <li class="dropdown" style="background-color: black;color: wheat;">
+      <li class="nrcm-dropdown"
+          *ngFor="let i of tabs">
 
-          <a class="dropdown-toggle" style="background-color: black;color: wheat;" data-toggle="dropdown" (click)="routeR(i.link)">{{i.parent}}
-          <span class="caret"></span>
+        <a class="nrcm-nav-link"
+           (click)="routeR(i.link)">
+
+          {{i.parent}}
+
+          <span class="nrcm-caret"
+                *ngIf="i.children?.length">
+          </span>
+
         </a>
 
+        <ul class="nrcm-dropdown-menu"
+            *ngIf="i.children?.length">
 
-        <ul class="dropdown-menu" style="background-color: black;color: wheat;">
-          <li *ngFor="let k of i.children;" style="background-color: black;color: wheat;">
-            <a style="background-color: black;color: wheat;" (click)="routeR(k.link)">{{k.name}}</a>
+          <li *ngFor="let k of i.children">
+
+            <a (click)="routeR(k.link)">
+              {{k.name}}
+            </a>
+
           </li>
+
         </ul>
 
       </li>
 
-
     </ul>
-
-    
 
   </div>
 
 </nav>
 
-<div>
+<div class="nrcm-content">
   <router-outlet></router-outlet>
 </div>

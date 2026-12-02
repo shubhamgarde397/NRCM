@@ -38,7 +38,7 @@ export class ApiCallsService {
     }
   }
 
-handleData_New_python2(formBody = {}) {
+handleData_New_python2(formBody = {},payload) {
 
   formBody['user'] = this.securityCheck.username;
   formBody['todayDate'] = this.handlefunction.createDate(new Date());
@@ -50,7 +50,7 @@ handleData_New_python2(formBody = {}) {
     'x-admin-secret': 'leogarde123'
   });
 
-  this.URL = 'https://hj057kxnn5.execute-api.ap-south-1.amazonaws.com/prod/authorize';
+  this.URL = 'https://hj057kxnn5.execute-api.ap-south-1.amazonaws.com/prod/' + payload;
 
   return this.httpClient.post(
     this.URL,

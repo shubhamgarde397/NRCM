@@ -15,12 +15,12 @@ import { FormBuilder, FormGroup } from '@angular/forms';
   selector: 'app-navigation',
   templateUrl: './navigation.component.html',
   styleUrls: ['./navigation.component.css'],
-  styles:['.hide{display:none}'],
   providers: [ApiCallsService, HandleDataService],
 })
 @Input()
 export class NavigationComponent implements OnInit {
   public data;
+  public mobileMenu: boolean = false;
   public notRecievedCount;
   public now = new Date();
   public day = this.now.getDate();
